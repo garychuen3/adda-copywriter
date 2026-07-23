@@ -1,7 +1,17 @@
 {
-  "functions": {
-    "api/generate.py": {
-      "includeFiles": "SKILL.md"
+  "builds": [
+    {
+      "src": "api/generate.py",
+      "use": "@vercel/python",
+      "config": { "includeFiles": "SKILL.md" }
+    },
+    {
+      "src": "index.html",
+      "use": "@vercel/static"
     }
-  }
+  ],
+  "routes": [
+    { "src": "/api/generate", "dest": "api/generate.py" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
 }
