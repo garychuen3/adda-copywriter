@@ -1,0 +1,2 @@
+# No third-party dependencies — the function uses only the Python standard library.
+# This file tells Vercel to build the api/ folder with the Python runtime.

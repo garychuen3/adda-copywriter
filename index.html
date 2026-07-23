@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ADDA Copywriter</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --ink: #1a1d24;
+      --muted: #626a78;
+      --border: #dcdfe6;
+      --accent: #2f6bff;
+      --accent-hover: #2255d8;
+      --error-bg: #fdecec;
+      --error-ink: #b3261e;
+      --output-bg: #0f1524;
+      --output-ink: #e7ecf5;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      padding: 32px 16px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    header { text-align: center; margin-bottom: 24px; }
+    header h1 { margin: 0 0 6px; font-size: 26px; }
+    header p { margin: 0; color: var(--muted); font-size: 15px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 24px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    .field { margin-bottom: 16px; }
+    .field label { display: block; font-weight: 600; font-size: 14px; margin-bottom: 6px; }
+    .field .hint { font-weight: 400; color: var(--muted); font-size: 13px; }
+    .field input, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--ink);
+      background: #fff;
+      resize: vertical;
+    }
+    .field textarea { min-height: 64px; }
+    .field input:focus, .field textarea:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(47,107,255,0.15);
+    }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 4px 0 20px; }
+    button.primary {
+      width: 100%;
+      padding: 13px 16px;
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    button.primary:hover:not(:disabled) { background: var(--accent-hover); }
+    button.primary:disabled { opacity: 0.6; cursor: default; }
+    .error {
+      display: none;
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--error-bg);
+      color: var(--error-ink);
+      border-radius: 8px;
+      font-size: 14px;
+    }
+    .error.show { display: block; }
+    .output-section { margin-top: 24px; display: none; }
+    .output-section.show { display: block; }
+    .output-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+    .output-head h2 { margin: 0; font-size: 18px; }
+    button.copy {
+      padding: 7px 14px;
+      background: #eef1f6;
+      color: var(--ink);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.copy:hover { background: #e3e7ee; }
+    pre.output {
+      margin: 0;
+      padding: 20px;
+      background: var(--output-bg);
+      color: var(--output-ink);
+      border-radius: 10px;
+      white-space: pre-wrap;
+      word-wrap: break-word;
+      font-family: "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+      font-size: 14px;
+      line-height: 1.6;
+    }
+    footer { text-align: center; color: var(--muted); font-size: 13px; margin-top: 20px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>ADDA Copywriter</h1>
+      <p>Fill in the brief and generate marketing copy in Attention / Demand / Description / Action.</p>
+    </header>
+
+    <div class="card">
+      <form id="brief-form" novalidate>
+        <div class="field">
+          <label for="password">Password</label>
+          <input type="password" id="password" name="password" autocomplete="current-password" />
+        </div>
+        <hr class="divider" />
+        <div class="field">
+          <label for="brand">1. Brand or product name</label>
+          <input type="text" id="brand" name="brand" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="niche">2. Niche/industry</label>
+          <input type="text" id="niche" name="niche" autocomplete="off" />
+        </div>
+        <div class="field">
+          <label for="audience">3. Target audience
+            <span class="hint">— be specific: category + situation</span>
+          </label>
+          <textarea id="audience" name="audience"></textarea>
+        </div>
+        <div class="field">
+          <label for="buying_idea">4. Why should they take interest in the offer
+            <span class="hint">— the buying idea</span>
+          </label>
+          <textarea id="buying_idea" name="buying_idea"></textarea>
+        </div>
+        <div class="field">
+          <label for="end_result">5. Imaginable end result</label>
+          <textarea id="end_result" name="end_result"></textarea>
+        </div>
+        <div class="field">
+          <label for="usp">6. Offer USP</label>
+          <textarea id="usp" name="usp"></textarea>
+        </div>
+
+        <button type="submit" class="primary" id="submit-btn">Generate ADDA Copy</button>
+      </form>
+
+      <div class="error" id="error-box"></div>
+    </div>
+
+    <div class="output-section" id="output-section">
+      <div class="output-head">
+        <h2>Your ADDA copy</h2>
+        <button type="button" class="copy" id="copy-btn">Copy to clipboard</button>
+      </div>
+      <pre class="output" id="output"></pre>
+    </div>
+
+    <footer>Copy is generated by Claude using the ADDA skill</footer>
+  </div>
+
+  <script>
+    const FIELDS = [
+      ["brand", "Brand or product name"],
+      ["niche", "Niche/industry"],
+      ["audience", "Target audience"],
+      ["buying_idea", "Why should they take interest in the offer (the buying idea)"],
+      ["end_result", "Imaginable end result"],
+      ["usp", "Offer USP"],
+    ];
+
+    const form = document.getElementById("brief-form");
+    const submitBtn = document.getElementById("submit-btn");
+    const errorBox = document.getElementById("error-box");
+    const outputSection = document.getElementById("output-section");
+    const output = document.getElementById("output");
+    const copyBtn = document.getElementById("copy-btn");
+
+    function showError(msg) {
+      errorBox.textContent = msg;
+      errorBox.classList.add("show");
+    }
+    function clearError() {
+      errorBox.textContent = "";
+      errorBox.classList.remove("show");
+    }
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      clearError();
+
+      const password = document.getElementById("password").value.trim();
+      if (!password) {
+        showError("Please enter the password.");
+        return;
+      }
+
+      const data = { password };
+      const missing = [];
+      for (const [key, label] of FIELDS) {
+        const val = document.getElementById(key).value.trim();
+        data[key] = val;
+        if (!val) missing.push(label);
+      }
+      if (missing.length) {
+        showError("Please fill in all fields: " + missing.join("; "));
+        return;
+      }
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Generating…";
+
+      try {
+        const res = await fetch("/api/generate", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(data),
+        });
+        const payload = await res.json().catch(() => ({}));
+        if (!res.ok) {
+          showError(payload.error || `Request failed (HTTP ${res.status}).`);
+          return;
+        }
+        if (!payload.copy) {
+          showError("The server returned an empty response. Please try again.");
+          return;
+        }
+        output.textContent = payload.copy;
+        outputSection.classList.add("show");
+        outputSection.scrollIntoView({ behavior: "smooth", block: "start" });
+      } catch (err) {
+        showError("Could not reach the server. Please try again.");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Generate ADDA Copy";
+      }
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      const text = output.textContent;
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        const original = copyBtn.textContent;
+        copyBtn.textContent = "Copied!";
+        setTimeout(() => { copyBtn.textContent = original; }, 1500);
+      } catch (err) {
+        showError("Could not copy to clipboard. Select the text and copy manually.");
+      }
+    });
+  </script>
+</body>
+</html>
