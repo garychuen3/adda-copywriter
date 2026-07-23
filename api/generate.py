@@ -75,7 +75,11 @@ def call_anthropic(system_prompt, user_message):
     model = os.environ.get("ANTHROPIC_MODEL", "").strip() or DEFAULT_MODEL
     payload = {
         "model": model,
-        "max_tokens": 2000,
+        "max_tokens": 4000,
+        # Copywriting doesn't need extended thinking; disabling it frees the whole
+        # token budget for the copy (prevents mid-sentence truncation, esp. in
+        # Chinese) and makes each generation faster and cheaper.
+        "thinking": {"type": "disabled"},
         "system": system_prompt,
         "messages": [{"role": "user", "content": user_message}],
     }
